@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماكن — خارطة الطريق الهندسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@300;400;600;700;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== THEMES ===== */
+:root {
+  /* Dark (default) */
+  --bg: #0f1320;
+  --surface: #252b3b;
+  --surface2: #1a1f2e;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.05);
+  --text: #e8edf2;
+  --muted: #6b7a8d;
+  --chrome: #8ab4cc;
+  --accent: #c87941;
+  --accent2: #d4a842;
+  --alloy: #4a7fa5;
+  --green: #4caf7d;
+  --phase-num: rgba(200,121,65,0.15);
+  --phase-border: rgba(200,121,65,0.2);
+  --milestone-bg: linear-gradient(135deg,rgba(200,121,65,0.15),rgba(212,168,66,0.1));
+  --milestone-border: rgba(200,121,65,0.3);
+  --overlay: rgba(255,255,255,0.02);
+  --hover-overlay: rgba(255,255,255,0.04);
+  --shadow: rgba(0,0,0,0.4);
+  --check-border: rgba(255,255,255,0.2);
+  --sub-border: rgba(255,255,255,0.06);
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --bg: #f0f2f5;
+  --surface: #ffffff;
+  --surface2: #e8edf2;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.05);
+  --text: #1a1f2e;
+  --muted: #7a8799;
+  --chrome: #3a5a7a;
+  --accent: #b86830;
+  --accent2: #c49030;
+  --alloy: #2a6f9a;
+  --green: #2e9460;
+  --phase-num: rgba(180,100,40,0.1);
+  --phase-border: rgba(180,100,40,0.15);
+  --milestone-bg: linear-gradient(135deg,rgba(180,100,40,0.08),rgba(190,140,40,0.06));
+  --milestone-border: rgba(180,100,40,0.2);
+  --overlay: rgba(0,0,0,0.02);
+  --hover-overlay: rgba(0,0,0,0.03);
+  --shadow: rgba(0,0,0,0.12);
+  --check-border: rgba(0,0,0,0.2);
+  --sub-border: rgba(0,0,0,0.06);
+}
+
+/* Blue theme */
+[data-theme="blue"] {
+  --bg: #0a0e1a;
+  --surface: #0f1930;
+  --surface2: #0c1425;
+  --border: rgba(100,160,255,0.1);
+  --border2: rgba(100,160,255,0.06);
+  --text: #d0e4ff;
+  --muted: #5a7aa0;
+  --chrome: #7ab0e0;
+  --accent: #4a90d9;
+  --accent2: #60a8f0;
+  --alloy: #3070b0;
+  --green: #30b870;
+  --phase-num: rgba(70,140,220,0.15);
+  --phase-border: rgba(70,140,220,0.2);
+  --milestone-bg: linear-gradient(135deg,rgba(70,140,220,0.15),rgba(90,160,240,0.1));
+  --milestone-border: rgba(70,140,220,0.3);
+  --overlay: rgba(100,160,255,0.03);
+  --hover-overlay: rgba(100,160,255,0.05);
+  --shadow: rgba(0,0,20,0.5);
+  --check-border: rgba(100,160,255,0.25);
+  --sub-border: rgba(100,160,255,0.08);
+}
+
+/* Green theme */
+[data-theme="green"] {
+  --bg: #091210;
+  --surface: #0f201c;
+  --surface2: #0c1a16;
+  --border: rgba(80,200,130,0.1);
+  --border2: rgba(80,200,130,0.06);
+  --text: #c8eadc;
+  --muted: #4a7a60;
+  --chrome: #60b888;
+  --accent: #2da870;
+  --accent2: #40c080;
+  --alloy: #208060;
+  --green: #28d878;
+  --phase-num: rgba(40,170,100,0.15);
+  --phase-border: rgba(40,170,100,0.2);
+  --milestone-bg: linear-gradient(135deg,rgba(40,170,100,0.15),rgba(60,190,120,0.1));
+  --milestone-border: rgba(40,170,100,0.3);
+  --overlay: rgba(80,200,130,0.03);
+  --hover-overlay: rgba(80,200,130,0.05);
+  --shadow: rgba(0,15,10,0.5);
+  --check-border: rgba(80,200,130,0.25);
+  --sub-border: rgba(80,200,130,0.08);
+}
+
+/* Purple theme */
+[data-theme="purple"] {
+  --bg: #0d0a18;
+  --surface: #1a1430;
+  --surface2: #140f25;
+  --border: rgba(160,120,255,0.1);
+  --border2: rgba(160,120,255,0.06);
+  --text: #ddd0ff;
+  --muted: #6a5a90;
+  --chrome: #9880d0;
+  --accent: #8860e0;
+  --accent2: #a078f8;
+  --alloy: #6040b0;
+  --green: #50b888;
+  --phase-num: rgba(130,80,220,0.15);
+  --phase-border: rgba(130,80,220,0.2);
+  --milestone-bg: linear-gradient(135deg,rgba(130,80,220,0.15),rgba(160,100,240,0.1));
+  --milestone-border: rgba(130,80,220,0.3);
+  --overlay: rgba(160,120,255,0.03);
+  --hover-overlay: rgba(160,120,255,0.05);
+  --shadow: rgba(5,0,20,0.5);
+  --check-border: rgba(160,120,255,0.25);
+  --sub-border: rgba(160,120,255,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  direction: rtl;
+  transition: background 0.35s, color 0.35s;
+}
+
+body.ltr {
+  direction: ltr;
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+/* ===== GEAR BG ===== */
+.bg-gears {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  overflow: hidden; opacity: 0.04;
+}
+.gear-svg { position: absolute; animation: spin linear infinite; }
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes spin-rev { from{transform:rotate(0deg)} to{transform:rotate(-360deg)} }
+
+/* ===== TOP TOOLBAR ===== */
+.toolbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 20px;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border2);
+}
+
+body.ltr .toolbar { justify-content: flex-start; }
+
+.toolbar-btn {
+  background: var(--overlay);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 6px 14px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.toolbar-btn:hover, .toolbar-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(200,121,65,0.08);
+}
+
+.toolbar-sep {
+  width: 1px; height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* Theme swatches */
+.theme-swatch {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.theme-swatch:hover, .theme-swatch.active { border-color: var(--text); transform: scale(1.2); }
+.swatch-dark   { background: #c87941; }
+.swatch-light  { background: #b86830; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); }
+.swatch-blue   { background: #4a90d9; }
+.swatch-green  { background: #2da870; }
+.swatch-purple { background: #8860e0; }
+
+.toolbar-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ===== HEADER ===== */
+header {
+  position: relative;
+  z-index: 10;
+  padding: 80px 40px 32px;
+  border-bottom: 1px solid rgba(200,121,65,0.3);
+}
+
+.header-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+h1 span { color: var(--accent); }
+
+.header-meta {
+  margin-top: 16px;
+  font-size: 16px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  font-weight: 300;
+}
+
+/* ===== PROGRESS ===== */
+.progress-section {
+  position: relative; z-index: 10;
+  padding: 24px 40px;
+  background: var(--overlay);
+  border-bottom: 1px solid var(--border2);
+  display: flex; align-items: center;
+  gap: 24px; flex-wrap: wrap;
+}
+.progress-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); text-transform: uppercase; white-space: nowrap;
+}
+.progress-bar-wrap {
+  flex: 1; min-width: 200px; height: 6px;
+  background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 3px; transition: width 0.6s ease;
+}
+.progress-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px; color: var(--chrome); white-space: nowrap;
+}
+
+/* ===== PHASE NAV ===== */
+.phase-nav {
+  position: relative; z-index: 10;
+  padding: 20px 40px;
+  display: flex; gap: 8px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border2);
+}
+.phase-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 8px 20px;
+  font-family: inherit;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer; transition: all 0.2s; border-radius: 2px;
+}
+.phase-btn:hover { border-color: var(--accent); color: var(--accent); }
+.phase-btn.active {
+  background: var(--accent); border-color: var(--accent); color: var(--bg);
+}
+
+/* ===== MAIN ===== */
+.main {
+  position: relative; z-index: 10;
+  padding: 40px; max-width: 1200px; margin: 0 auto;
+}
+
+/* Phase header */
+.phase-header {
+  display: flex; align-items: flex-end; gap: 24px;
+  margin-bottom: 32px; padding-bottom: 20px;
+  border-bottom: 2px solid var(--phase-border);
+}
+.phase-number {
+  font-size: 80px; font-weight: 900; line-height: 1;
+  color: var(--phase-num);
+  font-family: 'Space Mono', monospace; letter-spacing: -4px;
+}
+.phase-info h2 { font-size: 28px; font-weight: 700; color: var(--text); }
+.phase-info .phase-period {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px; color: var(--accent); letter-spacing: 3px; margin-top: 4px;
+}
+.phase-info .phase-goal { font-size: 15px; color: var(--muted); margin-top: 6px; font-weight: 300; }
+
+/* Topic grid */
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+/* Topic card */
+.topic-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-right: 3px solid var(--accent);
+  padding: 0; border-radius: 4px;
+  overflow: hidden; transition: all 0.3s; position: relative;
+}
+body.ltr .topic-card { border-right: 1px solid var(--border); border-left: 3px solid var(--accent); }
+
+.topic-card:hover {
+  border-color: rgba(200,121,65,0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px var(--shadow);
+}
+.topic-card.completed { border-right-color: var(--green); opacity: 0.85; }
+body.ltr .topic-card.completed { border-left-color: var(--green); border-right-color: var(--border); }
+.topic-card.completed .card-header { background: rgba(76,175,125,0.08); }
+
+.card-header {
+  padding: 16px 20px;
+  background: var(--overlay);
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer; user-select: none;
+}
+.card-icon { font-size: 24px; flex-shrink: 0; width: 36px; text-align: center; }
+.card-title-wrap { flex: 1; }
+.card-title { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.card-tag { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--accent); margin-top: 3px; }
+
+.card-check {
+  width: 22px; height: 22px;
+  border: 2px solid var(--check-border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+  font-size: 12px; color: transparent;
+}
+.topic-card.completed .card-check { background: var(--green); border-color: var(--green); color: white; }
+.card-check:hover { border-color: var(--accent); }
+
+.card-body {
+  padding: 0 20px; max-height: 0;
+  overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease;
+}
+.card-body.open { max-height: 600px; padding: 16px 20px 20px; }
+
+.card-desc { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; margin-bottom: 14px; }
+
+.subtopics-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; letter-spacing: 3px; color: var(--accent);
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.subtopics { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.subtopics li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; color: var(--chrome); cursor: pointer;
+  padding: 4px 8px; border-radius: 2px; transition: background 0.15s; line-height: 1.4;
+}
+.subtopics li:hover { background: var(--hover-overlay); }
+.subtopics li.done { text-decoration: line-through; color: var(--muted); }
+
+.sub-check {
+  width: 14px; height: 14px;
+  border: 1.5px solid var(--check-border); border-radius: 2px;
+  flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; transition: all 0.15s;
+}
+.subtopics li.done .sub-check { background: rgba(76,175,125,0.5); border-color: var(--green); color: white; }
+
+.resources {
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid var(--sub-border);
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.resource-tag {
+  font-family: 'Cairo', sans-serif;
+  font-size: 11px; padding: 4px 10px;
+  border: 1px solid rgba(74,127,165,0.4);
+  color: var(--alloy); border-radius: 2px;
+}
+body.ltr .resource-tag { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1px; }
+
+/* Milestone banner */
+.milestone-banner {
+  background: var(--milestone-bg);
+  border: 1px solid var(--milestone-border);
+  border-radius: 4px; padding: 20px 24px;
+  margin-bottom: 28px; display: flex; align-items: center; gap: 16px;
+}
+.milestone-icon { font-size: 32px; }
+.milestone-text h3 { font-size: 18px; font-weight: 700; color: var(--accent2); letter-spacing: 1px; }
+.milestone-text p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+/* Footer */
+footer {
+  position: relative; z-index: 10;
+  padding: 32px 40px;
+  border-top: 1px solid var(--border2);
+  margin-top: 60px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 2px;
+  color: rgba(255,255,255,0.15); text-transform: uppercase;
+}
+[data-theme="light"] .footer-text { color: rgba(0,0,0,0.25); }
+
+.reset-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted); padding: 8px 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; cursor: pointer;
+  border-radius: 2px; transition: all 0.2s;
+}
+.reset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 600px) {
+  header, .main { padding: 80px 16px 24px; }
+  .main { padding-top: 24px; }
+  .phase-nav { padding: 12px 16px; }
+  .progress-section { padding: 14px 16px; }
+  .topics-grid { grid-template-columns: 1fr; }
+  .phase-number { font-size: 48px; }
+  footer { padding: 24px 16px; }
+  .toolbar { flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
+  .toolbar-label { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Gear background -->
+<div class="bg-gears">
+  <svg class="gear-svg" style="width:300px;height:300px;top:-80px;right:5%;animation-duration:40s" viewBox="0 0 100 100">
+    <path fill="white" d="M43.3,5.9l-2.5,7.6c-2.1,0.5-4.1,1.3-5.9,2.4L28.3,12l-8.3,8.3l3.9,6.6c-1.1,1.8-1.9,3.8-2.4,5.9l-7.6,2.5v11.7l7.6,2.5c0.5,2.1,1.3,4.1,2.4,5.9L20,61.7l8.3,8.3l6.6-3.9c1.8,1.1,3.8,1.9,5.9,2.4l2.5,7.6h11.7l2.5-7.6c2.1-0.5,4.1-1.3,5.9-2.4l6.6,3.9l8.3-8.3l-3.9-6.6c1.1-1.8,1.9-3.8,2.4-5.9l7.6-2.5V43.3l-7.6-2.5c-0.5-2.1-1.3-4.1-2.4-5.9l3.9-6.6L72,20l-6.6,3.9c-1.8-1.1-3.8-1.9-5.9-2.4L57,5.9H43.3z M50,32c9.9,0,18,8.1,18,18s-8.1,18-18,18s-18-8.1-18-18S40.1,32,50,32z M50,40c-5.5,0-10,4.5-10,10s4.5,10,10,10s10-4.5,10-10S55.5,40,50,40z"/>
+  </svg>
+  <svg class="gear-svg" style="width:200px;height:200px;bottom:10%;left:3%;animation-duration:28s;animation-name:spin-rev" viewBox="0 0 100 100">
+    <path fill="white" d="M43.3,5.9l-2.5,7.6c-2.1,0.5-4.1,1.3-5.9,2.4L28.3,12l-8.3,8.3l3.9,6.6c-1.1,1.8-1.9,3.8-2.4,5.9l-7.6,2.5v11.7l7.6,2.5c0.5,2.1,1.3,4.1,2.4,5.9L20,61.7l8.3,8.3l6.6-3.9c1.8,1.1,3.8,1.9,5.9,2.4l2.5,7.6h11.7l2.5-7.6c2.1-0.5,4.1-1.3,5.9-2.4l6.6,3.9l8.3-8.3l-3.9-6.6c1.1-1.8,1.9-3.8,2.4-5.9l7.6-2.5V43.3l-7.6-2.5c-0.5-2.1-1.3-4.1-2.4-5.9l3.9-6.6L72,20l-6.6,3.9c-1.8-1.1-3.8-1.9-5.9-2.4L57,5.9H43.3z M50,32c9.9,0,18,8.1,18,18s-8.1,18-18,18s-18-8.1-18-18S40.1,32,50,32z"/>
+  </svg>
+  <svg class="gear-svg" style="width:150px;height:150px;top:40%;right:15%;animation-duration:22s" viewBox="0 0 100 100">
+    <path fill="white" d="M43.3,5.9l-2.5,7.6c-2.1,0.5-4.1,1.3-5.9,2.4L28.3,12l-8.3,8.3l3.9,6.6c-1.1,1.8-1.9,3.8-2.4,5.9l-7.6,2.5v11.7l7.6,2.5c0.5,2.1,1.3,4.1,2.4,5.9L20,61.7l8.3,8.3l6.6-3.9c1.8,1.1,3.8,1.9,5.9,2.4l2.5,7.6h11.7l2.5-7.6c2.1-0.5,4.1-1.3,5.9-2.4l6.6,3.9l8.3-8.3l-3.9-6.6c1.1-1.8,1.9-3.8,2.4-5.9l7.6-2.5V43.3l-7.6-2.5c-0.5-2.1-1.3-4.1-2.4-5.9l3.9-6.6L72,20l-6.6,3.9c-1.8-1.1-3.8-1.9-5.9-2.4L57,5.9H43.3z"/>
+  </svg>
+</div>
+
+<!-- ===== TOOLBAR ===== -->
+<div class="toolbar" id="toolbar">
+  <!-- Language toggle -->
+  <button class="toolbar-btn" id="lang-btn" onclick="toggleLang()">
+    <span id="lang-icon">🌐</span>
+    <span id="lang-label">English</span>
+  </button>
+
+  <div class="toolbar-sep"></div>
+
+  <!-- Theme: Dark/Light -->
+  <span class="toolbar-label" id="lbl-mode">الوضع</span>
+  <button class="toolbar-btn active" id="btn-dark" onclick="setMode('dark')" title="Dark">🌙</button>
+  <button class="toolbar-btn" id="btn-light" onclick="setMode('light')" title="Light">☀️</button>
+
+  <div class="toolbar-sep"></div>
+
+  <!-- Color palette -->
+  <span class="toolbar-label" id="lbl-color">اللون</span>
+  <div class="theme-swatch swatch-dark active"  id="sw-default" onclick="setColor('default')" title="Copper"></div>
+  <div class="theme-swatch swatch-blue"         id="sw-blue"    onclick="setColor('blue')"    title="Blue"></div>
+  <div class="theme-swatch swatch-green"        id="sw-green"   onclick="setColor('green')"   title="Green"></div>
+  <div class="theme-swatch swatch-purple"       id="sw-purple"  onclick="setColor('purple')"  title="Purple"></div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-label" id="hdr-label">// خارطة طريق ماكن الهندسية</div>
+  <h1 id="hdr-title">خطة<br><span>تعلّم</span><br>سنتين</h1>
+  <div class="header-meta" id="hdr-meta">الميكانيكا التطبيقية · علم المواد · من الصفر إلى الجاهزية الجامعية</div>
+</header>
+
+<!-- ===== PROGRESS ===== -->
+<div class="progress-section">
+  <span class="progress-label" id="lbl-progress">التقدم الكلي</span>
+  <div class="progress-bar-wrap">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+  <span class="progress-count" id="progress-count">0 / 0</span>
+</div>
+
+<!-- ===== PHASE NAV ===== -->
+<div class="phase-nav" id="phase-nav"></div>
+
+<!-- ===== CONTENT ===== -->
+<div class="main" id="main-content"></div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <span class="footer-text" id="footer-hint">// اضغط على الموضوع لتوسيعه · ضع علامة لتتبع تقدمك</span>
+  <button class="reset-btn" onclick="resetProgress()" id="reset-btn">إعادة تعيين</button>
+</footer>
+
+<script>
+// =============================================
+// DATA — BILINGUAL
+// =============================================
+const data = {
+  ar: [
+    {
+      id: 0,
+      title: "أساسيات الفيزياء والميكانيكا",
+      period: "الشهور ١ – ٦",
+      goal: "بناء الإطار الذهني — القوى، الحركة، الطاقة، وكيف تتحرك الأشياء",
+      milestone: { icon: "⚙️", title: "تم فتح مرحلة الأساسيات!", text: "أصبحت الآن تفهم لماذا تتحرك الأشياء وتتوقف وتبقى ثابتة." },
+      navLabel: "المرحلة ١ — الأساسيات",
+      topics: [
+        {
+          id: "forces", icon: "🔩",
+          title: "القوى وقوانين نيوتن", tag: "فيزياء أساسية",
+          desc: "القاعدة المطلقة. قبل أن تلمس أي آلة، تحتاج إلى فهم ما هي القوى وكيف تؤثر وماذا يحدث عندما تتدافع الأشياء.",
+          subtopics: ["ما هي القوة؟ دفع، شد، توتر، ضغط","القانون الأول لنيوتن — الأجسام تبقى ساكنة أو في حركة","القانون الثاني — ق = ك × ع","القانون الثالث — لكل فعل ردة فعل مساوية ومعاكسة","مخططات الجسم الحر — رسم القوى على الأجسام"],
+          resources: ["قناة أكاديمية التحرير - سلسلة القوى والحركة","خان أكاديمي بالعربي - فيزياء","قناة إنسان - شرح قوانين نيوتن"]
+        },
+        {
+          id: "energy", icon: "⚡",
+          title: "الطاقة والشغل", tag: "فيزياء أساسية",
+          desc: "الطاقة هي عملة الميكانيكا. فهم كيف تُخزَّن وتُنقَل وتتحول ضروري لفهم كل الآلات.",
+          subtopics: ["ما هو الشغل؟ ش = قوة × مسافة","الطاقة الحركية (طاقة الحركة)","طاقة الوضع (الجاذبية والمرونة)","مبدأ انحفاظ الطاقة","القدرة — سرعة إنجاز الشغل"],
+          resources: ["خان أكاديمي بالعربي - الطاقة والشغل","قناة أكاديمية التحرير - سلسلة القوى والحركة","قناة إنسان - الطاقة في الحياة اليومية"]
+        },
+        {
+          id: "vectors", icon: "📐",
+          title: "المتجهات وحساب المثلثات", tag: "أساس رياضي",
+          desc: "للقوى حجم واتجاه معاً. المتجهات تصف كليهما دفعة واحدة. علم المثلثات هو لغة القوى المائلة.",
+          subtopics: ["ما الفرق بين المتجه والكمية القياسية؟","جمع وطرح المتجهات","جا، جتا، ظا — الأساسيات","تحليل القوى إلى مركبات","نظرية فيثاغورس في مسائل الميكانيكا"],
+          resources: ["خان أكاديمي بالعربي - رياضيات","قناة أكاديمية التحرير - المتجهات","أداة GeoGebra التفاعلية"]
+        },
+        {
+          id: "equilibrium", icon: "⚖️",
+          title: "الاتزان الساكن", tag: "ستاتيكا",
+          desc: "عندما لا تتحرك الأشياء — لماذا؟ الاتزان هو نقطة البداية لفهم الروافع والجسور والرافعات.",
+          subtopics: ["شروط الاتزان (مجموع القوى = صفر، مجموع العزوم = صفر)","ما هو عزم الدوران؟","مركز الكتلة والتوازن","قوى التفاعل في الدعامات","أمثلة عملية: الجسور، الرفوف، الرافعات"],
+          resources: ["قناة أكاديمية التحرير - سلسلة الستاتيكا","خان أكاديمي بالعربي - القوى والاتزان","قناة إنسان - كيف تصمد الجسور؟"]
+        }
+      ]
+    },
+    {
+      id: 1,
+      title: "الآلات البسيطة والآليات",
+      period: "الشهور ٧ – ١٤",
+      goal: "فهم الآليات الخمس الأساسية التي تُشغّل كل الآلات التي بناها الإنسان",
+      milestone: { icon: "🔧", title: "إتقان الآليات!", text: "أصبحت الآن قادراً على تحليل وتصميم أنظمة ميكانيكية أساسية." },
+      navLabel: "المرحلة ٢ — الآليات",
+      topics: [
+        {
+          id: "levers", icon: "🪝",
+          title: "الروافع", tag: "آلات بسيطة",
+          desc: "الروافع في كل مكان — المقصات، الأراجيح، عربات اليد، ذراع الإنسان. أتقن الأنواع الثلاثة ومبدأ المزية الميكانيكية.",
+          subtopics: ["الأنواع الثلاثة للروافع (الدرجة الأولى والثانية والثالثة)","نقطة الارتكاز، الحِمل، والجهد","المزية الميكانيكية = الحِمل ÷ الجهد","أمثلة: المعلاق، عربة اليد، الملقاط","حساب القوى باستخدام عزم الدوران","جسم الإنسان كنظام روافع"],
+          resources: ["شروحات Algodoo بالعربي - الروافع","قناة إنسان - سلسلة كيف تعمل الآلات القديمة","خان أكاديمي بالعربي - الآلات البسيطة"]
+        },
+        {
+          id: "pulleys", icon: "🫙",
+          title: "البكرات", tag: "آلات بسيطة",
+          desc: "البكرات تُغيّر اتجاه القوى وتضاعفها. تُستخدم في الرافعات والمصاعد والأشرعة.",
+          subtopics: ["البكرة الثابتة مقابل المتحركة","المزية الميكانيكية لأنظمة البكرات","تركيبات البكرات المتعددة","تحليل شد الحبل","التطبيق: المصاعد، أعمدة الأعلام، الإبحار","رسم وتحليل أنظمة البكرات"],
+          resources: ["شروحات Algodoo بالعربي - البكرات","قناة إنسان - سلسلة كيف تعمل الآلات القديمة","قناة أكاديمية التحرير - البكرات والروافع"]
+        },
+        {
+          id: "gears", icon: "⚙️",
+          title: "التروس وقطارات التروس", tag: "آلات بسيطة",
+          desc: "التروس تنقل القدرة وتغير السرعة أو عزم الدوران. إنها قلب الساعات وناقلات حركة السيارات.",
+          subtopics: ["كيف تتشابك الأسنان — هندسة التروس الأساسية","نسبة التروس = أسنان القائد ÷ أسنان المقود","العلاقة العكسية بين السرعة وعزم الدوران","قطارات التروس المتسلسلة","التروس المستقيمة والمخروطية والدودية","حساب دورات في الدقيقة وعزم الدوران"],
+          resources: ["شروحات Algodoo بالعربي - التروس","قناة إنسان - سلسلة كيف تعمل الآلات القديمة","كتاب 507 حركة ميكانيكية"]
+        },
+        {
+          id: "cams", icon: "🌀",
+          title: "الكامات والتابعات", tag: "آلات بسيطة",
+          desc: "الكامات تحوّل الحركة الدورانية إلى حركة ترددية. تُشغّل صمامات محركات السيارات وصناديق الموسيقى.",
+          subtopics: ["ما هي الكامة؟ القرص اللامركزي","أنواع الكامات: الكمثري، القلبية، الدائرية","التابع — أنواعه وحركته","مراحل الرفع والسكون والعودة","مخططات الإزاحة","مثال: توقيت صمامات محرك السيارة"],
+          resources: ["شروحات Algodoo بالعربي - الكامات","قناة إنسان - سلسلة كيف تعمل الآلات القديمة","رسومات هندسية تدريبية للكامات"]
+        },
+        {
+          id: "linkages", icon: "🔗",
+          title: "الوصلات والروابط", tag: "آلات بسيطة",
+          desc: "الوصلات تنقل الحركة والقوة عبر قضبان صلبة مترابطة. رابط الأربعة أشرطة هو أكثر الآليات شيوعاً.",
+          subtopics: ["رابط الأربعة أشرطة — المرفق، القاطع، المذبذب، الإطار","درجات الحرية في الآليات","آلية المرفق-المزلاق (محركات المكبس)","روابط النسخ والمتوازي الأضلاع","رابط وات والحركة الخطية","تحليل مسارات الحركة بنماذج ورقية"],
+          resources: ["شروحات Algodoo بالعربي - الوصلات","قناة إنسان - سلسلة كيف تعمل الآلات القديمة","نماذج ورقية مطبوعة للروابط"]
+        }
+      ]
+    },
+    {
+      id: 2,
+      title: "علم المواد",
+      period: "الشهور ١٥ – ٢٠",
+      goal: "تعلّم مم تُصنع الأشياء ولماذا تتصرف المواد بشكل مختلف وكيف تختار المادة الصحيحة",
+      milestone: { icon: "🧱", title: "إتقان علم المواد!", text: "أصبحت الآن قادراً على تقييم المواد واختيارها لتصميماتك الهندسية." },
+      navLabel: "المرحلة ٣ — المواد",
+      topics: [
+        {
+          id: "atomic", icon: "⚛️",
+          title: "التركيب الذري والروابط", tag: "علم المواد",
+          desc: "لماذا الفولاذ صلب والمطاط مرن؟ الأمر يبدأ على المستوى الذري. نوع الرابطة يحدد كل شيء عن سلوك المادة.",
+          subtopics: ["التركيب الذري — البروتونات والنيوترونات والإلكترونات","الروابط الفلزية والأيونية والتساهمية","الشبكات البلورية في الفلزات","المواد الزجاجية مقابل البلورية","كيف يؤثر نوع الرابطة على خواص المادة"],
+          resources: ["كتاب تكنولوجيا الخامات والمواد - التعليم الفني","سلسلة خواص المواد الهندسية","خان أكاديمي بالعربي - كيمياء"]
+        },
+        {
+          id: "properties", icon: "📊",
+          title: "الخواص الميكانيكية", tag: "علم المواد",
+          desc: "مفردات هندسة المواد — المقاومة، الصلابة، المرونة، الطواعية. هذه المصطلحات تصف كيف تستجيب المادة للقوى.",
+          subtopics: ["الإجهاد والانفعال — ماذا تعني فعلاً","معامل يونج — صلابة المادة","حد الخضوع مقابل مقاومة الشد العليا","الصلابة (مقاييس برينل وفيكرز وروكويل)","الطواعية مقابل الهشاشة","الإجهاد المتكرر والكسر"],
+          resources: ["كتاب تكنولوجيا الخامات والمواد - التعليم الفني","سلسلة خواص المواد الهندسية","رسم منحنيات الإجهاد والانفعال يدوياً"]
+        },
+        {
+          id: "metals", icon: "🔩",
+          title: "الفلزات والسبائك", tag: "أنواع المواد",
+          desc: "الفلزات هي العمود الفقري للهندسة الميكانيكية. فهم الفولاذ والألومنيوم وسبائك النحاس أمر لا غنى عنه.",
+          subtopics: ["الفلزات النقية مقابل السبائك","الفولاذ — حديد + كربون وتأثير نسبة الكربون","سبائك الألومنيوم — خفيفة ومقاومة للتآكل","سبائك النحاس: الأصفر والبرونز","المعالجة الحرارية — التلدين والإخماد والتلطيف","التآكل وكيفية الوقاية منه"],
+          resources: ["كتاب تكنولوجيا الخامات والمواد - التعليم الفني","سلسلة خواص المواد الهندسية","قاعدة بيانات Matweb.com للمواد"]
+        },
+        {
+          id: "polymers", icon: "🧪",
+          title: "البوليمرات والمواد المركبة", tag: "أنواع المواد",
+          desc: "البلاستيك، المطاط، الكربون الليفي، الزجاج الليفي — هذه المواد الحديثة أحدثت ثورة في الهندسة.",
+          subtopics: ["ما هو البوليمر؟ سلاسل المونومرات","اللدائن الحرارية مقابل المتصلبة حرارياً","المرونيات (المطاط) — لماذا تتمدد؟","المواد المركبة — المصفوفة والتقوية","ألياف الكربون والزجاج الليفي","مقارنة الفلزات والبوليمرات"],
+          resources: ["كتاب تكنولوجيا الخامات والمواد - التعليم الفني","سلسلة خواص المواد الهندسية","دراسة حالة: مواد إطار الدراجة الهوائية"]
+        },
+        {
+          id: "selection", icon: "🗂️",
+          title: "اختيار المواد ومخططات أشبي", tag: "تفكير تصميمي",
+          desc: "مهارة المهندس: بمعرفة المهمة، اختر المادة المناسبة. مخططات أشبي تتيح مقارنة آلاف المواد دفعة واحدة.",
+          subtopics: ["عملية اختيار المواد","قراءة واستخدام مخططات أشبي","مقارنات نسبة المقاومة إلى الوزن","التوازن بين التكلفة والأداء","الاعتبارات البيئية (إعادة التدوير)","تطبيق: اختر مادة لترس، جسر، نابض"],
+          resources: ["كتاب تكنولوجيا الخامات والمواد - التعليم الفني","سلسلة خواص المواد الهندسية","مخططات أشبي PDF مجانية على الإنترنت"]
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: "التطبيق والمشاريع",
+      period: "الشهور ٢١ – ٢٤",
+      goal: "دمج كل ما تعلمته في مشاريع حقيقية تُثبت جاهزيتك للجامعة",
+      milestone: { icon: "🏆", title: "جاهز للجامعة!", text: "أصبحت تفكر وتستنتج كمهندس. الجامعة ستبدو استمراراً لا صدمة." },
+      navLabel: "المرحلة ٤ — التطبيق",
+      topics: [
+        {
+          id: "engineering-drawing", icon: "📏",
+          title: "الرسم الهندسي وأساسيات CAD", tag: "مهارات احترافية",
+          desc: "المهندسون يتواصلون عبر الرسومات. تعلّم الرسم الفني وأساسيات برنامج Fusion 360 المجاني.",
+          subtopics: ["الإسقاط المتعامد (المنظر الأمامي والعلوي والجانبي)","الأبعاد والتفاوتات","الرسم الأيزومتري باليد","مقدمة إلى Fusion 360 (مجاني للطلاب)","نمذجة ترس ورافعة بسيطة في CAD","قراءة الرسومات الهندسية"],
+          resources: ["قناة Omnia Engineering - Fusion 360 بالعربي","موقع اصنعها Isna3ha - مشاريع CAD","قناة أكاديمية التحرير - الرسم الهندسي"]
+        },
+        {
+          id: "analysis", icon: "🧮",
+          title: "التحليل الميكانيكي الأساسي", tag: "حل المسائل",
+          desc: "ربط كل شيء معاً: بمعرفة آلة أو هيكل، حلّل قواه، حدّد آلياته، وتوقع سلوكه تحت الأحمال.",
+          subtopics: ["تحليل دراجة هوائية — تحديد جميع الآليات","حساب نسب تروس ناقل حركة ثلاثي السرعات","اختيار مادة لجسر (حِمل + وزن)","مخطط جسم حر لذراع رافعة","تصميم نظام رافعة + بكرة مشترك","بناء منجنيق مصغر وحساب ميكانيكاه"],
+          resources: ["قناة Omnia Engineering - تحليل الآليات","موقع اصنعها Isna3ha - مشاريع هندسية","قناة إنسان - تحليل الآلات الواقعية"]
+        },
+        {
+          id: "project1", icon: "🛠️",
+          title: "مشروع التصنيع: لعبة ميكانيكية", tag: "تطبيق عملي",
+          desc: "ابنِ لعبة ميكانيكية تعمل من الكرتون أو الخشب أو LEGO تستخدم 3 آليات على الأقل تعلمتها.",
+          subtopics: ["اختر الآليات: كامة، وصلة، تروس...","ارسم التصميم برسومات هندسية","ابنِ النموذج الأولي من الكرتون","اختبر وكرّر — ما الذي كسر؟ ولماذا؟","اكتب تقرير هندسي من صفحة واحدة","صوّر مشروعك وأضفه لملف أعمالك"],
+          resources: ["موقع اصنعها Isna3ha - مشاريع DIY","قناة Omnia Engineering - نماذج أولية","مساحة صنع محلية أو ورشة المدرسة"]
+        },
+        {
+          id: "college-prep", icon: "🎓",
+          title: "التحضير لقبول الجامعة", tag: "جاهزية جامعية",
+          desc: "استخدم ما بنيته خلال سنتين لتتميز في طلبات الجامعة ومقابلات الهندسة.",
+          subtopics: ["اكتب بياناً شخصياً عن رحلتك التعليمية","نظّم ملف مشاريعك","تدرّب على شرح كيفية عمل آلية بالكلام","ادرس أنواع مسائل اختبارات القبول الهندسية","ابحث في مناهج الهندسة الميكانيكية الجامعية","ضع أهدافاً للسنة الأولى في الجامعة"],
+          resources: ["موقع اصنعها Isna3ha - موارد التعليم","قناة Omnia Engineering - نصائح الجامعة","مواقع الجامعات والكليات الهندسية"]
+        }
+      ]
+    }
+  ],
+
+  en: [
+    {
+      id: 0,
+      title: "Foundations of Physics & Mechanics",
+      period: "Months 1 – 6",
+      goal: "Build the mental model — forces, motion, energy, and how things move",
+      milestone: { icon: "⚙️", title: "Foundation Unlocked!", text: "You now understand why things move, stop, and stay still." },
+      navLabel: "Phase 1 — Foundations",
+      topics: [
+        {
+          id: "forces", icon: "🔩",
+          title: "Forces & Newton's Laws", tag: "Core Physics",
+          desc: "The absolute foundation. Before touching any machine, you need to understand what forces are, how they act, and what happens when things push and pull.",
+          subtopics: ["What is a force? Push, pull, tension, compression","Newton's 1st Law — objects stay at rest or in motion","Newton's 2nd Law — F = ma","Newton's 3rd Law — every action has an equal reaction","Free body diagrams — drawing forces on objects"],
+          resources: ["Al-Tahrir Academy - Forces & Motion Series","Khan Academy Arabic - Physics","Insan Channel - Newton's Laws"]
+        },
+        {
+          id: "energy", icon: "⚡",
+          title: "Energy & Work", tag: "Core Physics",
+          desc: "Energy is the currency of mechanics. Understanding how it's stored, transferred, and converted is essential for all machines.",
+          subtopics: ["What is work? W = Force × Distance","Kinetic energy (energy of motion)","Potential energy (gravitational & elastic)","Conservation of energy principle","Power — how fast work gets done"],
+          resources: ["Khan Academy Arabic - Energy & Work","Al-Tahrir Academy - Forces Series","Insan Channel - Energy in Daily Life"]
+        },
+        {
+          id: "vectors", icon: "📐",
+          title: "Vectors & Trigonometry", tag: "Math Foundation",
+          desc: "Forces have both size AND direction. Vectors describe both at once. Trig (sin, cos, tan) is the language of angled forces.",
+          subtopics: ["What is a vector vs. a scalar?","Adding and subtracting vectors","Sin, Cos, Tan — the basics","Resolving forces into components","Pythagoras theorem in mechanics problems"],
+          resources: ["Khan Academy Arabic - Math","Al-Tahrir Academy - Vectors","GeoGebra (interactive tool)"]
+        },
+        {
+          id: "equilibrium", icon: "⚖️",
+          title: "Static Equilibrium", tag: "Statics",
+          desc: "When things don't move — why? Equilibrium is the starting point for understanding levers, bridges, cranes, and all support structures.",
+          subtopics: ["Conditions for equilibrium (ΣF=0, Στ=0)","What is torque (turning force)?","Center of mass and balance","Reaction forces in supports","Practical examples: bridges, shelves, cranes"],
+          resources: ["Al-Tahrir Academy - Statics Series","Khan Academy Arabic - Forces & Equilibrium","Insan Channel - How Do Bridges Hold?"]
+        }
+      ]
+    },
+    {
+      id: 1,
+      title: "Simple Machines & Mechanisms",
+      period: "Months 7 – 14",
+      goal: "Understand the 5 core mechanisms that power every machine ever built",
+      milestone: { icon: "🔧", title: "Mechanism Mastery!", text: "You can now analyze and design basic mechanical systems." },
+      navLabel: "Phase 2 — Mechanisms",
+      topics: [
+        {
+          id: "levers", icon: "🪝",
+          title: "Levers", tag: "Simple Machines",
+          desc: "Levers are everywhere — scissors, seesaws, wheelbarrows, human arms. Master the three classes and mechanical advantage.",
+          subtopics: ["The three classes of levers (1st, 2nd, 3rd)","Fulcrum, load, and effort — identifying each","Mechanical advantage = Load / Effort","Real examples: crowbar, wheelbarrow, tweezers","Calculating forces using torque","Human body as a lever system"],
+          resources: ["Algodoo Arabic Tutorials - Levers","Insan Channel - How Old Machines Work","Khan Academy Arabic - Simple Machines"]
+        },
+        {
+          id: "pulleys", icon: "🫙",
+          title: "Pulleys", tag: "Simple Machines",
+          desc: "Pulleys redirect and multiply forces. Used in cranes, elevators, and sails — from single pulleys to complex block-and-tackle systems.",
+          subtopics: ["Fixed vs movable pulleys — what's the difference?","Mechanical advantage of pulley systems","Block and tackle configurations","Rope tension analysis","Real-world: elevators, flagpoles, sailing","Drawing and analyzing pulley systems"],
+          resources: ["Algodoo Arabic Tutorials - Pulleys","Insan Channel - How Old Machines Work","Al-Tahrir Academy - Pulleys & Levers"]
+        },
+        {
+          id: "gears", icon: "⚙️",
+          title: "Gears & Gear Trains", tag: "Simple Machines",
+          desc: "Gears transmit power and change speed or torque. They are the heart of clocks, car transmissions, drills, and bicycles.",
+          subtopics: ["How teeth mesh — basic gear geometry","Gear ratio = Driver teeth / Driven teeth","Speed and torque trade-off","Gear trains (multiple gears in series)","Spur, bevel, and worm gears","Calculating output RPM and torque"],
+          resources: ["Algodoo Arabic Tutorials - Gears","Insan Channel - How Old Machines Work","507 Mechanical Movements (book)"]
+        },
+        {
+          id: "cams", icon: "🌀",
+          title: "Cams & Followers", tag: "Simple Machines",
+          desc: "Cams convert rotational motion into reciprocating motion. They drive engine valves, music boxes, and automated machinery.",
+          subtopics: ["What is a cam? Eccentric disc basics","Types of cams: pear-shaped, heart, circular","The cam follower — types and motion","Lift, dwell, and return phases","Displacement diagrams","Real example: car engine valve timing"],
+          resources: ["Algodoo Arabic Tutorials - Cams","Insan Channel - How Old Machines Work","Engineering drawing exercises for cams"]
+        },
+        {
+          id: "linkages", icon: "🔗",
+          title: "Linkages", tag: "Simple Machines",
+          desc: "Linkages transmit motion and force through connected rigid bars. The four-bar linkage is the most common mechanism in engineering.",
+          subtopics: ["The 4-bar linkage — crank, coupler, rocker, frame","Degrees of freedom in mechanisms","Slider-crank mechanism (piston engines)","Pantograph and parallelogram linkages","Watt's linkage — approximate straight-line motion","Analyzing motion paths with paper models"],
+          resources: ["Algodoo Arabic Tutorials - Linkages","Insan Channel - How Old Machines Work","Printed paper models for linkages"]
+        }
+      ]
+    },
+    {
+      id: 2,
+      title: "Material Science",
+      period: "Months 15 – 20",
+      goal: "Learn what things are made of, why materials behave differently, and how to choose the right one",
+      milestone: { icon: "🧱", title: "Materials Insight!", text: "You can now evaluate and select materials for mechanical designs." },
+      navLabel: "Phase 3 — Materials",
+      topics: [
+        {
+          id: "atomic", icon: "⚛️",
+          title: "Atomic Structure & Bonding", tag: "Material Science",
+          desc: "Why is steel hard and rubber stretchy? It starts at the atomic level. Bonding determines everything about how a material behaves.",
+          subtopics: ["Atomic structure — protons, neutrons, electrons","Metallic, ionic, and covalent bonds","Crystal lattices in metals","Amorphous vs crystalline materials","How bonding type affects material properties"],
+          resources: ["Materials Technology Textbook - Technical Education","Engineering Materials Properties Series","Khan Academy Arabic - Chemistry"]
+        },
+        {
+          id: "properties", icon: "📊",
+          title: "Mechanical Properties", tag: "Material Science",
+          desc: "The vocabulary of materials engineering — strength, hardness, elasticity, ductility. These terms describe how a material responds to forces.",
+          subtopics: ["Stress and strain — what they really mean","Young's Modulus — stiffness of a material","Yield strength vs ultimate tensile strength","Hardness (Brinell, Vickers, Rockwell scales)","Ductility vs brittleness","Fatigue and fracture — how materials fail"],
+          resources: ["Materials Technology Textbook - Technical Education","Engineering Materials Properties Series","Drawing stress-strain curves by hand"]
+        },
+        {
+          id: "metals", icon: "🔩",
+          title: "Metals & Alloys", tag: "Material Types",
+          desc: "Metals are the backbone of mechanical engineering. Understanding steel, aluminum, copper alloys, and how alloying changes properties is essential.",
+          subtopics: ["Pure metals vs alloys — why mix metals?","Steel — iron + carbon, and how % carbon matters","Aluminum alloys — light and corrosion-resistant","Copper alloys: brass and bronze uses","Heat treatment — annealing, quenching, tempering","Corrosion and how to prevent it"],
+          resources: ["Materials Technology Textbook - Technical Education","Engineering Materials Properties Series","Matweb.com materials database"]
+        },
+        {
+          id: "polymers", icon: "🧪",
+          title: "Polymers & Composites", tag: "Material Types",
+          desc: "Plastics, rubber, carbon fibre, fibreglass — these modern materials have revolutionized engineering. Learn when to choose polymer over metal.",
+          subtopics: ["What is a polymer? Monomer chains","Thermoplastics vs thermosets","Elastomers (rubber) — why they stretch","Composite materials — matrix + reinforcement","Carbon fibre and fibreglass — properties and uses","Comparing metals vs polymers for a design task"],
+          resources: ["Materials Technology Textbook - Technical Education","Engineering Materials Properties Series","Case study: bicycle frame materials"]
+        },
+        {
+          id: "selection", icon: "🗂️",
+          title: "Material Selection & Ashby Charts", tag: "Design Thinking",
+          desc: "The engineer's skill: given a job, pick the right material. Ashby charts let you compare thousands of materials across two properties at once.",
+          subtopics: ["The material selection process","Reading and using Ashby charts","Strength-to-weight ratio comparisons","Cost vs performance trade-offs","Environmental considerations (recycling)","Practice: select material for a gear, bridge, spring"],
+          resources: ["Materials Technology Textbook - Technical Education","Engineering Materials Properties Series","Free Ashby chart PDFs online"]
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: "Integration & Projects",
+      period: "Months 21 – 24",
+      goal: "Combine everything you've learned into real projects that demonstrate college-readiness",
+      milestone: { icon: "🏆", title: "College-Ready!", text: "You now think and reason like an engineer. College will feel like a continuation, not a shock." },
+      navLabel: "Phase 4 — Integration",
+      topics: [
+        {
+          id: "engineering-drawing", icon: "📏",
+          title: "Engineering Drawing & CAD Basics", tag: "Professional Skills",
+          desc: "Engineers communicate through drawings. Learn technical sketching and the basics of Fusion 360 (free software).",
+          subtopics: ["Orthographic projection (front, top, side views)","Dimensioning and tolerances","Isometric sketching by hand","Introduction to Fusion 360 (free for students)","Model a simple gear and lever in CAD","Reading engineering drawings"],
+          resources: ["Omnia Engineering - Fusion 360 Arabic","Isna3ha Website - CAD Projects","Al-Tahrir Academy - Engineering Drawing"]
+        },
+        {
+          id: "analysis", icon: "🧮",
+          title: "Basic Mechanical Analysis", tag: "Problem Solving",
+          desc: "Tie everything together: given a machine or structure, analyze its forces, identify the mechanisms, predict how it'll behave under load.",
+          subtopics: ["Analyze a bicycle — identify all mechanisms","Calculate gear ratios of a 3-speed gearbox","Material choice for a bridge (load + weight)","Free body diagram of a crane arm","Combined lever + pulley system design","Build a mini trebuchet and calculate its mechanics"],
+          resources: ["Omnia Engineering - Mechanism Analysis","Isna3ha Website - Engineering Projects","Insan Channel - Real Machine Analysis"]
+        },
+        {
+          id: "project1", icon: "🛠️",
+          title: "Build Project: Mechanical Toy", tag: "Hands-On",
+          desc: "Build a working mechanical toy from cardboard, wood, or LEGO that uses at least 3 mechanisms you've learned. Document your design.",
+          subtopics: ["Choose mechanisms: cam, linkage, gears, etc.","Sketch design with engineering drawings","Build prototype with cardboard/craft materials","Test and iterate — what broke? Why?","Write a 1-page engineering report","Photograph and create a portfolio entry"],
+          resources: ["Isna3ha Website - DIY Projects","Omnia Engineering - Prototypes","Local maker space or school workshop"]
+        },
+        {
+          id: "college-prep", icon: "🎓",
+          title: "College Application & Interview Prep", tag: "College Ready",
+          desc: "Use what you've built over 2 years to stand out in college applications and engineering interviews.",
+          subtopics: ["Write a personal statement about your learning journey","Organize your project portfolio","Practice explaining how a mechanism works (verbal)","Study engineering entry exam problem types","Research university mechanical engineering syllabi","Set goals for Year 1 at college"],
+          resources: ["Isna3ha Website - Education Resources","Omnia Engineering - College Tips","University and engineering college websites"]
+        }
+      ]
+    }
+  ]
+};
+
+// UI text translations
+const ui = {
+  ar: {
+    headerLabel: "// خارطة طريق ماكن الهندسية",
+    h1: "خطة<br><span>تعلّم</span><br>سنتين",
+    headerMeta: "الميكانيكا التطبيقية · علم المواد · من الصفر إلى الجاهزية الجامعية",
+    progressLabel: "التقدم الكلي",
+    progressSuffix: "موضوع مكتمل",
+    subtopicsLabel: "// ما ستتعلمه",
+    footerHint: "// اضغط على الموضوع لتوسيعه · ضع علامة لتتبع تقدمك",
+    resetBtn: "إعادة تعيين",
+    resetConfirm: "إعادة تعيين جميع التقدم؟ لا يمكن التراجع.",
+    langBtnLabel: "English",
+    lblMode: "الوضع",
+    lblColor: "اللون",
+    modeDark: "🌙",
+    modeLight: "☀️",
+  },
+  en: {
+    headerLabel: "// Makin Engineering Roadmap",
+    h1: "2-YEAR<br><span>LEARNING</span><br>TIMELINE",
+    headerMeta: "Mechanical Systems · Material Science · Complete Beginner → College-Ready",
+    progressLabel: "Overall Progress",
+    progressSuffix: "topics completed",
+    subtopicsLabel: "// What you'll learn",
+    footerHint: "// Click a topic to expand · Check boxes to track progress",
+    resetBtn: "Reset Progress",
+    resetConfirm: "Reset all progress? This cannot be undone.",
+    langBtnLabel: "العربية",
+    lblMode: "Mode",
+    lblColor: "Color",
+    modeDark: "🌙",
+    modeLight: "☀️",
+  }
+};
+
+// =============================================
+// STATE
+// =============================================
+let state = {};
+let currentLang = 'ar';
+let currentMode = 'dark';
+let currentColor = 'default';
+let currentPhase = 0;
+let openCards = new Set();
+
+function loadPrefs() {
+  try {
+    const s = localStorage.getItem('eng-timeline-state');
+    state = s ? JSON.parse(s) : {};
+    const p = localStorage.getItem('eng-timeline-prefs');
+    if (p) {
+      const prefs = JSON.parse(p);
+      currentLang  = prefs.lang  || 'ar';
+      currentMode  = prefs.mode  || 'dark';
+      currentColor = prefs.color || 'default';
+    }
+  } catch(e) { state = {}; }
+}
+
+function saveState() {
+  try { localStorage.setItem('eng-timeline-state', JSON.stringify(state)); } catch(e) {}
+}
+
+function savePrefs() {
+  try { localStorage.setItem('eng-timeline-prefs', JSON.stringify({ lang: currentLang, mode: currentMode, color: currentColor })); } catch(e) {}
+}
+
+function getTopicState(id) { return state[id] || { completed: false, subtopics: {} }; }
+
+function setTopicCompleted(id, val) {
+  if (!state[id]) state[id] = { completed: false, subtopics: {} };
+  state[id].completed = val; saveState();
+}
+
+function setSubtopicDone(topicId, subIdx, val) {
+  if (!state[topicId]) state[topicId] = { completed: false, subtopics: {} };
+  if (!state[topicId].subtopics) state[topicId].subtopics = {};
+  state[topicId].subtopics[subIdx] = val; saveState();
+}
+
+function getTotalStats() {
+  let total = 0, done = 0;
+  data[currentLang].forEach(p => p.topics.forEach(t => {
+    total++;
+    if (getTopicState(t.id).completed) done++;
+  }));
+  return { total, done };
+}
+
+function updateProgress() {
+  const { total, done } = getTotalStats();
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  const u = ui[currentLang];
+  document.getElementById('progress-count').textContent = `${done} / ${total} ${u.progressSuffix}`;
+}
+
+// =============================================
+// THEME / LANG CONTROL
+// =============================================
+function applyTheme() {
+  const html = document.documentElement;
+  const body = document.body;
+
+  // direction + font
+  if (currentLang === 'ar') {
+    html.setAttribute('lang', 'ar');
+    html.setAttribute('dir', 'rtl');
+    body.classList.remove('ltr');
+  } else {
+    html.setAttribute('lang', 'en');
+    html.setAttribute('dir', 'ltr');
+    body.classList.add('ltr');
+  }
+
+  // color theme key
+  let themeKey = currentColor;
+  if (currentMode === 'light') themeKey = 'light';
+  html.setAttribute('data-theme', themeKey);
+
+  // update toolbar active states
+  document.getElementById('btn-dark').classList.toggle('active', currentMode === 'dark');
+  document.getElementById('btn-light').classList.toggle('active', currentMode === 'light');
+  ['default','blue','green','purple'].forEach(c => {
+    document.getElementById('sw-' + c).classList.toggle('active', currentColor === c);
+  });
+
+  savePrefs();
+}
+
+function toggleLang() {
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  applyTheme();
+  renderUI();
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  applyTheme();
+}
+
+function setColor(color) {
+  currentColor = color;
+  if (currentMode !== 'light') applyTheme();
+  else applyTheme();
+}
+
+// =============================================
+// RENDER
+// =============================================
+function renderUI() {
+  const u = ui[currentLang];
+  const phases = data[currentLang];
+
+  // Header
+  document.getElementById('hdr-label').textContent = u.headerLabel;
+  document.getElementById('hdr-title').innerHTML = u.h1;
+  document.getElementById('hdr-meta').textContent = u.headerMeta;
+  document.getElementById('lbl-progress').textContent = u.progressLabel;
+  document.getElementById('footer-hint').textContent = u.footerHint;
+  document.getElementById('reset-btn').textContent = u.resetBtn;
+  document.getElementById('lang-label').textContent = u.langBtnLabel;
+  document.getElementById('lbl-mode').textContent = u.lblMode;
+  document.getElementById('lbl-color').textContent = u.lblColor;
+
+  // Phase nav
+  const nav = document.getElementById('phase-nav');
+  nav.innerHTML = '';
+  phases.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'phase-btn' + (i === currentPhase ? ' active' : '');
+    btn.textContent = p.navLabel;
+    btn.onclick = () => showPhase(i, btn);
+    nav.appendChild(btn);
+  });
+
+  // Re-render current phase content
+  renderPhaseContent(currentPhase);
+  updateProgress();
+}
+
+function renderPhaseContent(idx) {
+  const phase = data[currentLang][idx];
+  const u = ui[currentLang];
+  let html = '';
+
+  html += `<div class="milestone-banner">
+    <div class="milestone-icon">${phase.milestone.icon}</div>
+    <div class="milestone-text">
+      <h3>${phase.milestone.title}</h3>
+      <p>${phase.milestone.text}</p>
+    </div>
+  </div>`;
+
+  html += `<div class="phase-header">
+    <div class="phase-number">0${idx + 1}</div>
+    <div class="phase-info">
+      <h2>${phase.title}</h2>
+      <div class="phase-period">// ${phase.period}</div>
+      <div class="phase-goal">${phase.goal}</div>
+    </div>
+  </div>`;
+
+  html += `<div class="topics-grid">`;
+
+  phase.topics.forEach(topic => {
+    const tState = getTopicState(topic.id);
+    const completed = tState.completed;
+    html += `<div class="topic-card ${completed ? 'completed' : ''}" id="card-${topic.id}">
+      <div class="card-header" onclick="toggleCard('${topic.id}')">
+        <div class="card-icon">${topic.icon}</div>
+        <div class="card-title-wrap">
+          <div class="card-title">${topic.title}</div>
+          <div class="card-tag">${topic.tag}</div>
+        </div>
+        <div class="card-check" onclick="event.stopPropagation();toggleComplete('${topic.id}')">${completed ? '✓' : ''}</div>
+      </div>
+      <div class="card-body ${openCards.has(topic.id) ? 'open' : ''}" id="body-${topic.id}">
+        <div class="card-desc">${topic.desc}</div>
+        <div class="subtopics-label">${u.subtopicsLabel}</div>
+        <ul class="subtopics">`;
+
+    topic.subtopics.forEach((sub, i) => {
+      const done = tState.subtopics && tState.subtopics[i];
+      html += `<li class="${done ? 'done' : ''}" id="sub-${topic.id}-${i}" onclick="toggleSub('${topic.id}',${i})">
+        <div class="sub-check">${done ? '✓' : ''}</div>${sub}</li>`;
+    });
+
+    html += `</ul><div class="resources">`;
+    topic.resources.forEach(r => { html += `<span class="resource-tag">${r}</span>`; });
+    html += `</div></div></div>`;
+  });
+
+  html += `</div>`;
+  document.getElementById('main-content').innerHTML = html;
+}
+
+function showPhase(idx, btn) {
+  currentPhase = idx;
+  document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderPhaseContent(idx);
+  updateProgress();
+}
+
+function toggleCard(id) {
+  const body = document.getElementById('body-' + id);
+  if (!body) return;
+  if (openCards.has(id)) { openCards.delete(id); body.classList.remove('open'); }
+  else { openCards.add(id); body.classList.add('open'); }
+}
+
+function toggleComplete(id) {
+  const tState = getTopicState(id);
+  const newVal = !tState.completed;
+  setTopicCompleted(id, newVal);
+  const card = document.getElementById('card-' + id);
+  if (card) {
+    card.className = 'topic-card' + (newVal ? ' completed' : '');
+    const check = card.querySelector('.card-check');
+    if (check) check.textContent = newVal ? '✓' : '';
+  }
+  updateProgress();
+}
+
+function toggleSub(topicId, subIdx) {
+  const tState = getTopicState(topicId);
+  const cur = tState.subtopics && tState.subtopics[subIdx];
+  setSubtopicDone(topicId, subIdx, !cur);
+  const el = document.getElementById(`sub-${topicId}-${subIdx}`);
+  if (el) {
+    el.className = !cur ? 'done' : '';
+    el.querySelector('.sub-check').textContent = !cur ? '✓' : '';
+  }
+}
+
+function resetProgress() {
+  if (confirm(ui[currentLang].resetConfirm)) {
+    state = {}; saveState();
+    openCards.clear();
+    renderPhaseContent(currentPhase);
+    updateProgress();
+  }
+}
+
+// =============================================
+// INIT
+// =============================================
+loadPrefs();
+applyTheme();
+renderUI();
+</script>
+</body>
+</html>
